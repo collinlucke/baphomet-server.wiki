@@ -1,29 +1,39 @@
 ## Welcome to the baphomet‐server wiki!
 
-The Baphomet Movie Rating system is a web application that allows its user community to rate the best-itude of movies using a unique methodology. At the moment, the application displays a list of films that show the details of the movie selected in the list. The user can also create new and edit existing movies when authenticated via the login page. This repo concerns the server/backend functionality for authentication and fetching data from a MongoDB.   
+The Baphomet Movie Rating system is a web application that allows its user community to rate the best-itude of movies using a unique methodology. At the moment, the application displays a list of films that show the details of the movie selected in the list. The user can also create new and edit existing movies when authenticated via the login page. This repo concerns the server/backend functionality for authentication and fetching data from a MongoDB
+
+<br/>
 
 ## Tech stack
 
-### <u>Apollo Server</u>
+### Apollo Server
 A server utility used with Node.js/Express to define request and return data through a GraphQL schema connecting to a MongoDB. It utilizes resolvers to manage the data passed to and from the client. [Apollo Server Docs](https://www.apollographql.com/docs/apollo-server)
 
-### <u>MongoDB Altas</u>
+---
+
+### MongoDB Altas
 A managed NoSQL database that is used to store data for all the things. The data is stored in a JSON format and works well with this project. [MongoDB Atlas Docs](https://www.mongodb.com/docs/atlas/)
 
 **_TODO_:** Covert to a self-hosted database
 
-### <u>JavaScrip and TypeScript</u>
+---
+
+### JavaScrip and TypeScript
 Currently, the project is mostly written in vanilla JavaScript
 
 **_TODO_:** Covert all code to TypeScript
 
-### <u>JSON Web Tokens (JWT)</u>
-JWTs are used for authentication. When an account is created, a JWT is generated from the user's password using `bcrypt` and stored in MongoDB as well as the browser's localStorage. This token is added to the header of each request and is verified by comparing the passed-in token to the token set in the DB. Currently, authentication is required for the following requests: `updateMovie`, `addMovie`, `deleteMovie`, and `checkAuth`*. [JWT Docs](https://jwt.io/introduction)
+---
 
-*`checkAuth` is primarily used to check for authentication when navigating to certain routes in the client.
+### JSON Web Tokens (JWT)
+JWTs are used for authentication. When an account is created, a JWT is generated from the user's password using `bcrypt` and stored in MongoDB as well as the browser's `localStorage`. This token is added to the header of each request and is verified by comparing the passed-in token to the token set in the DB. Currently, authentication is required for the following requests: `updateMovie`, `addMovie`, `deleteMovie`, and `checkAuth`. [JWT Docs](https://jwt.io/introduction)
 
-### <u>Docker Compose & GitHub Actions</u>
+---
+
+### Docker Compose & GitHub Actions
 Makes it easy to containerize the application and deploy it to the server machine. The [GitHub Action workflow](https://github.com/collinlucke/baphomet-server/blob/master/.github/workflows/cicd.yml) pushes the Docker image to Docker Hub. The action runner on the server machine pulls it down, stops the container, rebuilds from the updated image, and restarts it. [Docker Compose Docs](https://docs.docker.com/compose/) | [GitHub Actions Docs](https://docs.github.com/en/actions)
+
+<br/>
 
 ## API Reference
 
@@ -31,22 +41,34 @@ Makes it easy to containerize the application and deploy it to the server machin
 **<u>getAllMovies(limit, searchTerm)</u>**
 
 _Returns an array of [`Movie`](#movie) objects_
-
  
-| Property     | Type    | Req.| Default | Comments               |                                                                                         
-|:---          |:---     |---  |:---     |:---                    |                                                                                         
-| `limit`      | Int     | ❌  | 100     | The number of movies to return per page                                                                                     
-| `serchTerm`  | String  | ❌  | ''      | Returns movies whose `title` contains any part of the term. |
+| Parameter     | Type    | Req.| Default        | Comments                                 |                                                                                         
+|:---           |:---     |---  |:---            |:---                                      |                                                                                         
+| `limit`       | Int     | ❌  | 100            | The number of movies to return per page  |
+| `serchTerm`   | String  | ❌  | `empty string` | Returns movies whose `title` contains any part of the term. No term will return all movies. |
 
 <br/>
 
 **<u>getMovie(id)</u>**
 
+_Retruns a single [`Movie`](#movie) object_
+
+| Parameter | Type    | Req.| Default | Comments               |                                                                                         
+|:---       |:---     |---  |:---     |:---                    |                                                                                         
+| `id`      | ID      |✅   | `none`  | The id of the movie to be fetched
+
           
 <br/>
 
+**<u>checkAuth(token)</u>**
 
+_Retrun an [`CheckAuth`](#checkauth) object or a 401 (Unauthorized) error_
 
+| Parameter | Type    | Req.| Default | Comments               |                                                                                         
+|:---       |:---     |---  |:---     |:---                    |                                                                                         
+| `token`   | String  |❌   | `none`  | The `baphomet-token` stored in the browser's `localStorage`. |
+
+<br/>
 
 ### Schemas
 
@@ -85,11 +107,8 @@ _Returns validated authentication token_
 <br/>
 
 ### `CheckAuth`
-_Return value for `isValid` for any action that requires authentication_
+_Return value for `isValid` or an 401 (Unauthorized) error for any action that requires authentication_
 
 | Property        | Type        | Comments                  |
 |:---             |:---         |:---                       |
-| `isValid`       | Boolean     | Return true if a token is valid |
-
-
-<!-- ✅ -->
+| `isValid`       | Boolean     | Return true if a token is valid. If not, a 401 (Unauthorized) error will return to display an error modal |
