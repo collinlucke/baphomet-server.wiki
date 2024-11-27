@@ -7,12 +7,12 @@ The Baphomet Movie Rating system is a web application that allows its user commu
 ## Tech stack
 
 ### Apollo Server
-A server utility used with Node.js/Express to define request and return data through a GraphQL schema connecting to a MongoDB. It utilizes resolvers to manage the data passed to and from the client. [Apollo Server Docs](https://www.apollographql.com/docs/apollo-server)
+A server utility used with Node.js/Express to define request and return data through a GraphQL schema connecting to a MongoDB Atlas instance. [Apollo Server Docs](https://www.apollographql.com/docs/apollo-server)
 
 ---
 
 ### MongoDB Altas
-A managed NoSQL database that is used to store data for all the things. The data is stored in a JSON format and works well with this project. [MongoDB Atlas Docs](https://www.mongodb.com/docs/atlas/)
+A managed NoSQL database that is used to store data for all the things in a JSON-like format from the instance's `baphy` database. [MongoDB Atlas Docs](https://www.mongodb.com/docs/atlas/)
 
 **_TODO_:** Covert to a self-hosted database
 
@@ -26,7 +26,7 @@ Currently, the project is mostly written in vanilla JavaScript
 ---
 
 ### JSON Web Tokens (JWT)
-JWTs are used for authentication. When an account is created, a JWT is generated from the user's password using `bcrypt` and stored in MongoDB as well as the browser's `localStorage`. This token is added to the header of each request and is verified by comparing the passed-in token to the token set in the DB. Currently, authentication is required for the following requests: `updateMovie`, `addMovie`, `deleteMovie`, and `checkAuth`. [JWT Docs](https://jwt.io/introduction)
+JWTs are used for authentication. When an account is created, a JWT is generated from the user's password using `bcrypt` and stored in the MongoDB `user` collection as the `password` value for the new [User](#user) object as well as the browser's `localStorage`. Logging in refreshes the token's timer. This token is added to the header of each request and is verified by comparing the passed-in token to the token set in the database. Currently, authentication is required for the following requests: `updateMovie`, `addMovie`, `deleteMovie`, and `checkAuth`. [JWT Docs](https://jwt.io/introduction)
 
 ---
 
@@ -40,7 +40,7 @@ Makes it easy to containerize the application and deploy it to the server machin
 ### Queries
 **<u>getAllMovies(limit, searchTerm)</u>**
 
-_Returns an array of [`Movie`](#movie) objects_
+_Returns an array of [`Movie`](#movie) entries_
  
 | Parameter     | Type    | Req.| Default        | Comments                                 |                                                                                         
 |:---           |:---     |---  |:---            |:---                                      |                                                                                         
@@ -51,7 +51,7 @@ _Returns an array of [`Movie`](#movie) objects_
 
 **<u>getMovie(id)</u>**
 
-_Retruns a single [`Movie`](#movie) object_
+_Retruns a single [`Movie`](#movie) entry_
 
 | Parameter | Type    | Req.| Default | Comments               |                                                                                         
 |:---       |:---     |---  |:---     |:---                    |                                                                                         
@@ -70,6 +70,20 @@ _Retrun an [`CheckAuth`](#checkauth) object or a 401 (Unauthorized) error_
 
 <br/>
 
+### Mutations
+**<u>addMovie(title, rated, releaseDate, fullplot)</u>**
+
+_Creates a [`Movie`](#movie) entry_
+ 
+| Parameter     | Type    | Req.| Default        | Comments                                 |                                                                                         
+|:---           |:---     |---  |:---            |:---                                      |                                                                                         
+| `title`       | String  | ✅  | _undefined_    | The English title of the movie           |
+| `rated`       | String  | ❌  | _undefined_    | The MPA (formerly MPAA) content rating.  |
+| `releaseDate` | String  | ❌  | _undefined_            | The date of the movie's release stored in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page. |
+| `fullplot`    | String  | ❌  | `blank string` |  The complete synopsis of the movie's plot. (there may potentially be an abbreviated version at some point.)   |
+
+<br/>
+
 ### Schemas
 
 ### `Movie`
@@ -79,10 +93,10 @@ _Object that represents all the data for a single movie in the `movies` database
 |:---             |:---     |:---                                                                                                             |
 | `id`            | ID      | The id of the movie object.                                                                                     
 | `title`         | String  | The English title of the movie |
-| `releaseDate`   | String  | The date of the movie's release in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page | 
+| `releaseDate`   | String  | The date of the movie's release saved in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page. | 
 | `rated`    | String  | The MPA (formerly MPAA) content rating. | 
 | `poster`   | String  | URL to the location of the movie poster. |
-| `fullplot` | String  | The complete synopsis of the movie's plot. (there may potentially be a) | 
+| `fullplot` | String  | The complete synopsis of the movie's plot. (there may potentially be an abbreviated version at some point.) | 
 
 <br/>
 
