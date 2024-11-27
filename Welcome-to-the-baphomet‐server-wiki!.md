@@ -28,13 +28,13 @@ Makes it easy to containerize the application and deploy it to the server machin
 ### Queries
 **<u>getAllMovies(limit, searchTerm)</u>**
 
-_Returns an array of [`Movie`](https://github.com/collinlucke/baphomet-server/wiki#movie) objects_
+_Returns an array of [`Movie`](#movie) objects_
 
 Parameters 
 * `limit` (optional) - Int - The number of movies to return per page.
 * `serchTerm` (optional) - String - Returns movies whose `title` contains any part of the term.
 
-_Object that contains all data for each movie in the database_
+**<u>getAllMovies(limit, searchTerm)</u>**
 
           
 <br/>
@@ -45,7 +45,6 @@ _Object that contains all data for each movie in the database_
 ### Schemas
 
 ### `Movie`
-
 _Object that represents all the data for a single movie in the `movies` database collection_
 
 | Property        | Type    | Comments                                                                                                        |
@@ -60,7 +59,6 @@ _Object that represents all the data for a single movie in the `movies` database
 <br/>
 
 ### `User`
-
 _Object that contains all the data for a single user in the `users` database collection_
 
 | Property        | Type    | Comments                                                                                                        |
@@ -72,6 +70,8 @@ _Object that contains all the data for a single user in the `users` database col
 <br/>
 
 ### `AuthToken`
+_Returns validated authentication token_
+
 | Property    | Type        | Comments                    |
 |:---         |:---         |:---                         |                                                                                    
 | `token`     | String      | The token sent back to the client on a `login` or `signUp` request |           
@@ -79,6 +79,7 @@ _Object that contains all the data for a single user in the `users` database col
 <br/>
 
 ### `CheckAuth`
+_Return value for `isValid` for any action that requires authentication_
 
 | Property        | Type        | Comments                  |
 |:---             |:---         |:---                       |
