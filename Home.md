@@ -8,7 +8,7 @@ The Baphomet Movie Rating system is a web application that allows its user commu
 A server utility used with Node.js/Express to define request and return data through a GraphQL schema connecting to a MongoDB. It utilizes resolvers to manage the data passed to and from the client. [Apollo Server Docs](https://www.apollographql.com/docs/apollo-server)
 
 ### <u>MongoDB Altas</u>
-A managed NoSQL database that is used to store data. The data is stored in a JSON format and works well with this project. [MongoDB Atlas Docs](https://www.mongodb.com/docs/atlas/)
+A managed NoSQL database that is used to store data for all the things. The data is stored in a JSON format and works well with this project. [MongoDB Atlas Docs](https://www.mongodb.com/docs/atlas/)
 
 **_TODO_:** Covert to a self-hosted database
 
@@ -32,11 +32,15 @@ Makes it easy to containerize the application and deploy it to the server machin
 
 _Returns an array of [`Movie`](#movie) objects_
 
-Parameters 
-* `limit` (optional) - Int - The number of movies to return per page.
-* `serchTerm` (optional) - String - Returns movies whose `title` contains any part of the term.
+ 
+| Property     | Type    | Req.| Default | Comments               |                                                                                         
+|:---          |:---     |---  |:---     |:---                    |                                                                                         
+| `limit`      | Int     | ❌  | 100     | The number of movies to return per page                                                                                     
+| `serchTerm`  | String  | ❌  | ''      | Returns movies whose `title` contains any part of the term. |
 
-**<u>getAllMovies(limit, searchTerm)</u>**
+<br/>
+
+**<u>getMovie(id)</u>**
 
           
 <br/>
@@ -86,3 +90,6 @@ _Return value for `isValid` for any action that requires authentication_
 | Property        | Type        | Comments                  |
 |:---             |:---         |:---                       |
 | `isValid`       | Boolean     | Return true if a token is valid |
+
+
+<!-- ✅ -->
