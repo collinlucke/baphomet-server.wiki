@@ -71,7 +71,7 @@ _Retrun an [`CheckAuth`](#checkauth) object or a 401 (Unauthorized) error_
 <br/>
 
 ### Mutations
-**<u>addMovie(title, rated, releaseDate, fullplot)</u>**
+**<u>addMovie(title, rated, releaseDate, fullplot, poster)</u>**
 
 _Creates a [`Movie`](#movie) entry_
  
@@ -79,8 +79,9 @@ _Creates a [`Movie`](#movie) entry_
 |:---           |:---     |---  |:---            |:---                                      |                                                                                         
 | `title`       | String  | ✅  | _undefined_    | The English title of the movie           |
 | `rated`       | String  | ❌  | _undefined_    | The MPA (formerly MPAA) content rating.  |
-| `releaseDate` | String  | ❌  | _undefined_            | The date of the movie's release stored in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page. |
-| `fullplot`    | String  | ❌  | `blank string` |  The complete synopsis of the movie's plot. (there may potentially be an abbreviated version at some point.)   |
+| `releaseDate` | String  | ❌  | _undefined_    | The date of the movie's release stored in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page. |
+| `fullplot`    | String  | ❌  | `blank string` | The complete synopsis of the movie's plot. (there may potentially be an abbreviated version at some point.)   |
+| `poster`      | String  | ❌  | _undefined_    | URL to the location of the movie poster. |
 
 <br/>
 
