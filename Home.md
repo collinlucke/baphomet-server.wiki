@@ -85,7 +85,46 @@ _Creates a [`Movie`](#movie) entry_
 
 <br/>
 
-### Schemas
+**<u>updateMovie(id, title, releaseDate, rater, poster, fullplot)</u>**
+
+_Creates a [`Movie`](#movie) entry_
+
+| Parameters    | Type    | Req. | Default            | Comments                 |
+|:---           |:---     |---   |:---                |:---                      
+| `id`          | ID      | ✅   | null               | The id of the movie being updated. |                                                                                     
+| `title`       | String  | ❌   | null               | The English title of the movie. |
+| `releaseDate` | String  | ❌   | null               | The date of the movie's release saved in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page.| 
+| `rated`       | String  | ❌   | null               | The MPA (formerly MPAA) content rating.| 
+| `poster`      | String  | ❌   | null               | URL to the location of the movie poster.|
+| `fullplot`    | String  | ❌   | `blank string`     | The complete synopsis of the movie's plot. (there may be an abbreviated version at some point.) |
+
+<br/>
+
+**<u>deleteMovie(id)</u>**
+
+_Deletes an entry from the `movies` collection. Return a boolean with `true` for success and `false` for a failure._
+
+| Parameter     | Type    | Req. | Default            | Comments                 |
+|:---           |:---     |---   |:---                |:---                      
+| `id`          | ID      | ✅   | null               | The id of the movie being updated. |
+
+<br/>
+
+**<u>login(id)</u>**
+
+_Logins in a user if that user exists in th database_
+
+| Parameter     | Type    | Req. | Default            | Comments                 |
+|:---           |:---     |---   |:---                |:---                      
+| `email`       | String  | ✅   | `blank string`     | The email address associated with a users account.| 
+| `password`    | String  | ✅   | `blank string`     | The original password used when the account was created. It be encrypted and compared to the token saved as the password in the batabase.| 
+
+
+
+ 
+<br/>
+
+### Return Values
 
 ### `Movie`
 _Object that represents all the data for a single movie in the `movies` database collection_
@@ -94,10 +133,10 @@ _Object that represents all the data for a single movie in the `movies` database
 |:---             |:---     |:---                                                                                                             |
 | `id`            | ID      | The id of the movie object.                                                                                     
 | `title`         | String  | The English title of the movie |
-| `releaseDate`   | String  | The date of the movie's release saved in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page. | 
-| `rated`    | String  | The MPA (formerly MPAA) content rating. | 
-| `poster`   | String  | URL to the location of the movie poster. |
-| `fullplot` | String  | The complete synopsis of the movie's plot. (there may potentially be an abbreviated version at some point.) | 
+| `releaseDate`   | String  | The date of the movie's release saved in YYYY-MM-DD format. Shows up in MM/DD/YYYY format in the Movie's details page.| 
+| `rated`         | String  | The MPA (formerly MPAA) content rating.  | 
+| `poster`        | String  | URL to the location of the movie poster. |
+| `fullplot`      | String  | The complete synopsis of the movie's plot. (there may be an abbreviated version at some point.) | 
 
 <br/>
 
