@@ -1,3 +1,5 @@
+## Welcome to the baphomet‐server wiki!
+
 The Baphomet Movie Rating system is a web application that allows its user community to rate the best-itude of movies using a unique methodology. At the moment, the application displays a list of films that show the details of the movie selected in the list. The user can also create new and edit existing movies when authenticated via the login page. This repo concerns the server/backend functionality for authentication and fetching data from a MongoDB.   
 
 ## Tech stack
